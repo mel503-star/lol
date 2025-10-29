@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inteligencia Artificial — Panorama Extendido</title>
+  <meta name="description" content="Documento extenso sobre Inteligencia Artificial: historia, técnicas, pioneros, tutoriales, código, estudios de caso, ética, recursos y multimedia." />
+  <!-- Google Font (Inter) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071025;
+      --card:#0b1220;
+      --accent:#00a3ff;
+      --accent-2:#6f9cff;
+      --muted:#9aa5b1;
+      --glass:rgba(255,255,255,0.03);
+      --glass-2:rgba(255,255,255,0.02);
+      --success:#18b981;
+      --glass-border:rgba(255,255,255,0.04);
+      --accent-gradient: linear-gradient(90deg,var(--accent),var(--accent-2));
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(0,163,255,0.03), transparent 8%),
+        radial-gradient(900px 500px at 90% 90%, rgba(111,156,255,0.02), transparent 8%),
+        linear-gradient(180deg,#04101a 0%, #071225 100%);
+      color:#e6eef6;
+      margin:0;
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* header */
+    header{
+      position:sticky;
+      top:0;
+      z-index:60;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 20px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+      backdrop-filter:blur(6px);
+      border-bottom:1px solid var(--glass-border);
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#051428;
+      box-shadow:0 6px 20px rgba(6,20,40,0.6);
+      font-family:monospace;
+    }
+    nav ul{display:flex;gap:10px;list-style:none;padding:0;margin:0}
+    nav a{
+      color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px
+    }
+    nav a:hover{color:#fff;background:var(--glass)}
+    .meta{color:var(--muted);font-size:13px}
+    main{padding:26px;max-width:1280px;margin:18px auto}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(2,6,12,0.6);
+      border:1px solid rgba(255,255,255,0.02)
+    }
+    h1{margin:0;font-size:32px}
+    .hero-media{display:flex;gap:12px;margin-top:14px;align-items:stretch}
+    .hero-media img{width:100%;height:260px;object-fit:cover;border-radius:10px;flex:0 0 480px}
+    .hero-right{flex:1;display:flex;flex-direction:column;gap:8px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:12px}
+    .cta{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent-gradient);color:#072032;font-weight:800;text-decoration:none}
+    .more-btn{display:inline-block;padding:10px 12px;border-radius:10px;background:transparent;border:1px solid var(--glass);color:var(--muted);text-decoration:none}
+    .section-title{display:flex;justify-content:space-between;align-items:center}
+    .code{background:#021320;padding:12px;border-radius:8px;overflow:auto;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;font-size:13px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .videos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    iframe{width:100%;height:220px;border-radius:8px;border:0}
+    footer{padding:18px;color:var(--muted);text-align:center}
+    .toc{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px}
+    details summary{cursor:pointer;padding:8px;border-radius:8px}
+    table{width:100%;border-collapse:collapse}
+    table td,table th{padding:8px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:left}
+    .badge{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:12px}
+    .search{display:flex;gap:8px}
+    input[type="search"]{flex:1;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .toc-list{list-style:none;padding-left:0}
+    .faq q{quotes:"«" "»"}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform .18s ease}
+    .gallery img:hover{transform:scale(1.03)}
+
+    /* contact */
+    .contact-section {
+      background: linear-gradient(145deg, rgba(10,14,20,0.6), rgba(15,18,25,0.6));
+      color: #e6eef6;
+      padding: 48px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.02);
+      margin-top: 20px;
+      border-radius:12px;
+    }
+    .contact-container{max-width:1100px;margin:0 auto;text-align:left}
+    .contact-section h2{font-size:1.8rem;color:var(--accent);margin-bottom:8px}
+    .contact-section .intro-text{color:var(--muted);margin-bottom:20px}
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+    .contact-form{background:#08121a;padding:22px;border-radius:12px;border:1px solid var(--glass-2)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .form-group{margin-bottom:12px}
+    label{display:block;margin-bottom:6px;color:var(--accent)}
+    input[type="text"],input[type="email"],textarea,select{
+      width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit
+    }
+    textarea{min-height:120px}
+    .send-btn{background:var(--accent);color:#052033;padding:10px 16px;border-radius:8px;border:none;font-weight:800;cursor:pointer}
+    .send-btn[disabled]{opacity:0.6;cursor:not-allowed}
+    .social-links{background:#08121a;padding:18px;border-radius:12px;border:1px solid var(--glass-2)}
+    .social-links a{display:inline-block;margin-right:10px;color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:8px}
+    .social-links a:hover{color:var(--accent)}
+    .map-container{margin-top:16px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.02)}
+
+    /* footer small */
+    footer .small{font-size:13px;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .grid{grid-template-columns:1fr}
+      .hero-media{flex-direction:column}
+      .hero-media img{height:180px;flex:none}
+      .contact-grid{grid-template-columns:1fr}
+      iframe{height:160px}
+    }
+
+    /* subtle animations */
+    .fade-in{opacity:0;transform:translateY(6px);animation:fadeIn .6s forwards}
+    @keyframes fadeIn{to{opacity:1;transform:none}}
+
+    /* highlight for search results */
+    .highlight{background:linear-gradient(90deg, rgba(255,255,0,0.12), rgba(255,255,0,0.04));padding:2px 4px;border-radius:4px;color:#fff}
+    /* small utility */
+    .muted{color:var(--muted)}
+    .link{color:var(--accent);text-decoration:none}
+    .kbd{font-family:monospace;background:#06121a;padding:4px 6px;border-radius:6px;border:1px solid rgba(255,255,255,0.02)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div>
+        <div style="font-weight:800">Inteligencia Artificial — Extendido</div>
+        <div class="meta">Compendio técnico y divulgativo — multimedia, tutoriales y referencias</div>
+      </div>
+    </div>
+
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#intro">Inicio</a></li>
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#tecnicas">Técnicas</a></li>
+        <li><a href="#tutoriales">Tutoriales</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#videos">Multimedia</a></li>
+        <li><a href="#futuro">Futuro</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="card fade-in" id="intro" aria-labelledby="intro-title">
+        <h1 id="intro-title">Panorama completo de la Inteligencia Artificial</h1>
+        <div class="meta">Una guía ampliada — tecnología, historia, estudios de caso, códigos ejemplo, datasets y más.</div>
+
+        <div class="hero-media" style="margin-top:14px">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=1d7a8d6b9a" alt="Inteligencia artificial conceptual" />
+          <div class="hero-right">
+            <p class="muted" style="margin:0">Este documento amplía la introducción clásica a la IA: contiene una cronología detallada, explicaciones sobre técnicas (aprendizaje supervisado, no supervisado, RL, etc.), ejemplos de código listos para ejecutar, enlaces a papers, datasets abiertos y material multimedia para enseñanza.</p>
+            <div style="display:flex;gap:8px;margin-top:auto">
+              <a class="cta" href="#tecnicas">Explorar técnicas</a>
+              <a class="more-btn" href="#tutoriales">Ir a tutoriales</a>
+            </div>
+          </div>
+        </div>
+
+        <section style="margin-top:18px">
+          <div class="section-title">
+            <h3 style="margin:0">Resumen ejecutivo</h3>
+            <span class="badge">Extensión: ampliada</span>
+          </div>
+
+          <p class="muted">La IA abarca algoritmos, software y sistemas que permiten automatizar tareas cognitivas. Desde sistemas basados en reglas (IA simbólica) hasta métodos estadísticos y modelos de redes neuronales profundas, la IA ha evolucionado por capas: teoría, ingeniería, datos y despliegue.</p>
+
+          <div style="margin-top:10px" class="two-col">
+            <div>
+              <h4 style="margin:0">Aplicaciones clave</h4>
+              <ul class="muted" style="margin-top:8px;padding-left:18px">
+                <li>Sistemas de recomendación y personalización</li>
+                <li>Detección y diagnóstico médico asistido</li>
+                <li>Visión por computador y conducción autónoma</li>
+                <li>Procesamiento de lenguaje natural y chatbots</li>
+                <li>Optimización de procesos y planificación</li>
+              </ul>
+            </div>
+            <div>
+              <h4 style="margin:0">Impactos sociales</h4>
+              <ul class="muted" style="margin-top:8px;padding-left:18px">
+                <li>Transformación del mercado laboral</li>
+                <li>Privacidad y vigilancia</li>
+                <li>Desinformación y generación automática de contenido</li>
+                <li>Sesgos algorítmicos y equidad</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="glosario" style="margin-top:18px">
+          <h3 style="margin:0">Glosario rápido</h3>
+          <p class="muted">Términos esenciales para entender el resto del documento.</p>
+          <table style="margin-top:8px">
+            <tr><th>Término</th><th>Definición</th></tr>
+            <tr><td>Aprendizaje supervisado</td><td>Sistemas que aprenden a mapear entradas a salidas a partir de ejemplos etiquetados.</td></tr>
+            <tr><td>Aprendizaje no supervisado</td><td>Descubre estructura en datos sin etiquetas (clustering, reducción de dimensionalidad).</td></tr>
+            <tr><td>Reforzamiento (RL)</td><td>Agentes que aprenden por prueba y error maximizando recompensa.</td></tr>
+            <tr><td>Red neuronal</td><td>Modelo inspirado en neuronas biológicas, útil para aproximar funciones complejas.</td></tr>
+            <tr><td>Overfitting</td><td>Modelo que se ajusta demasiado a los datos de entrenamiento y falla en generalizar.</td></tr>
+          </table>
+        </section>
+
+      </section>
+
+      <aside class="card fade-in" aria-labelledby="toc-title">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 id="toc-title" style="margin:0">Tabla de contenido</h3>
+          <span class="meta">Navegación rápida</span>
+        </div>
+        <div class="toc" style="margin-top:12px">
+          <div class="search" style="align-items:center">
+            <input id="site-search" type="search" placeholder="buscar en la página..." aria-label="Buscar" />
+            <button id="search-clear" title="Limpiar búsqueda" style="background:transparent;border:0;color:var(--muted);cursor:pointer">✖</button>
+          </div>
+          <ul class="toc-list" style="margin-top:12px">
+            <li><a href="#historia">Historia detallada</a></li>
+            <li><a href="#tecnicas">Técnicas y algoritmos</a></li>
+            <li><a href="#tutoriales">Tutoriales paso a paso</a></li>
+            <li><a href="#casos">Estudios de caso</a></li>
+            <li><a href="#etica">Ética y regulaciones</a></li>
+            <li><a href="#recursos">Recursos y papers</a></li>
+            <li><a href="#videos">Preguntas frecuentes & Multimedia</a></li>
+            <li><a href="#futuro">Futuro & IA cuántica</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4 style="margin:4px 0">Rápido — enlaces</h4>
+          <div class="resources" style="font-size:14px">
+            <div><a class="link" href="https://es.wikipedia.org/wiki/Inteligencia_artificial" target="_blank" rel="noopener">Wikipedia: Inteligencia artificial</a></div>
+            <div><a class="link" href="https://openai.com/" target="_blank" rel="noopener">OpenAI</a></div>
+            <div><a class="link" href="https://deepmind.com/" target="_blank" rel="noopener">DeepMind</a></div>
+            <div><a class="link" href="https://huggingface.co/" target="_blank" rel="noopener">Hugging Face</a></div>
+            <div><a class="link" href="https://ai.stanford.edu/" target="_blank" rel="noopener">Stanford AI Lab</a></div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4 style="margin:4px 0">Versiones</h4>
+          <div class="muted">Esta es la versión extendida creada: <strong>2025-10-25</strong>.</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- HISTORIA DETALLADA -->
+    <section class="card fade-in" id="historia" style="margin-top:18px">
+      <div class="section-title">
+        <h2 style="margin:0">Historia detallada de la IA</h2>
+        <span class="meta">Cronología ampliada (1940s–2020s)</span>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted)">
+        <p>Abajo encontrarás hitos importantes, eventos científicos, descubrimientos teóricos y los avances tecnológicos que permitieron el desarrollo de la IA industrial y académica.</p>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="timeline">
+          <div class="timeline-item"><div class="pill">1936</div><div style="flex:1;margin-left:6px"><strong>Alan Turing</strong> — Publica "On Computable Numbers".</div></div>
+          <div class="timeline-item"><div class="pill">1943</div><div style="flex:1;margin-left:6px"><strong>McCulloch &amp; Pitts</strong> — Modelo lógico de neurona artificial.</div></div>
+          <div class="timeline-item"><div class="pill">1950</div><div style="flex:1;margin-left:6px"><strong>Test de Turing</strong> — Propuesta para evaluar inteligencia en máquinas.</div></div>
+          <div class="timeline-item"><div class="pill">1956</div><div style="flex:1;margin-left:6px"><strong>Conferencia de Dartmouth</strong> — Nace formalmente la IA como disciplina.</div></div>
+          <div class="timeline-item"><div class="pill">1960s</div><div style="flex:1;margin-left:6px">Sistemas simbólicos, LISP y Prolog.</div></div>
+          <div class="timeline-item"><div class="pill">1970s</div><div style="flex:1;margin-left:6px">Surgimiento de sistemas expertos (MYCIN, XCON).</div></div>
+          <div class="timeline-item"><div class="pill">1980s</div><div style="flex:1;margin-left:6px">Backpropagation y revitalización de redes neuronales.</div></div>
+          <div class="timeline-item"><div class="pill">1997</div><div style="flex:1;margin-left:6px"><strong>Deep Blue</strong> vence a Kasparov.</div></div>
+          <div class="timeline-item"><div class="pill">2012</div><div style="flex:1;margin-left:6px"><strong>AlexNet</strong> — impulso del deep learning en visión.</div></div>
+          <div class="timeline-item"><div class="pill">2016</div><div style="flex:1;margin-left:6px">AlphaGo vence a Lee Sedol — hitos en RL.</div></div>
+          <div class="timeline-item"><div class="pill">2017</div><div style="flex:1;margin-left:6px"><strong>Transformers</strong> (Vaswani et al.) cambian NLP.</div></div>
+          <div class="timeline-item"><div class="pill">2018–2024</div><div style="flex:1;margin-left:6px">Explosión de modelos generativos: GPT, diffusion models, multimodalidad.</div></div>
+          <div class="timeline-item"><div class="pill">2020s</div><div style="flex:1;margin-left:6px">Integración masiva en productos, debates regulatorios y seguridad.</div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <h4>Lecturas históricas recomendadas</h4>
+        <ul class="muted" style="padding-left:18px">
+          <li>"Computing Machinery and Intelligence" — Alan Turing (1950).</li>
+          <li>"A Logical Calculus of the Ideas Immanent in Nervous Activity" — McCulloch &amp; Pitts (1943).</li>
+          <li>"Learning representations by back-propagating errors" — Rumelhart, Hinton &amp; Williams (1986).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TECNICAS Y ALGORITMOS -->
+    <section class="card fade-in" id="tecnicas" style="margin-top:18px">
+      <div class="section-title">
+        <h2 style="margin:0">Técnicas, algoritmos y arquitectura</h2>
+        <span class="meta">De lo básico a lo avanzado</span>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted)">
+        <p>Explicaciones concisas y ejemplos prácticos de las técnicas más usadas: regresión, clasificación, clustering, redes neuronales, transformers, modelos generativos y RL.</p>
+      </div>
+
+      <article style="margin-top:12px">
+        <h3>Aprendizaje supervisado</h3>
+        <p class="muted">Modelos que aprenden una función f: X → Y usando pares (x, y). Algoritmos: regresión lineal, árboles, random forest, SVM, redes neuronales.</p>
+
+        <div class="code" style="margin-top:8px">
+<pre>// Ejemplo (Python, scikit-learn): regresión lineal simple
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+model = LinearRegression().fit(X_train, y_train)
+preds = model.predict(X_test)
+print('MSE:', mean_squared_error(y_test, preds))
+</pre>
+        </div>
+      </article>
+
+      <article style="margin-top:12px">
+        <h3>Redes neuronales y deep learning</h3>
+        <p class="muted">Redes profundas: capas que transforman representaciones. Frameworks: TensorFlow, PyTorch.</p>
+
+        <div class="code" style="margin-top:8px">
+<pre>// Ejemplo (PyTorch): red neuronal simple
+import torch
+import torch.nn as nn
+
+class SimpleNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(784, 256),
+            nn.ReLU(),
+            nn.Linear(256, 10)
+        )
+    def forward(self, x):
+        return self.net(x)
+</pre>
+        </div>
+      </article>
+
+      <article style="margin-top:12px">
+        <h3>Transformers y modelos de lenguaje</h3>
+        <p class="muted">Los transformers usan atención para modelar dependencias en secuencias. Base de BERT y GPT.</p>
+
+        <div class="code" style="margin-top:8px">
+<pre>// Pseudocódigo: atención (simplificado)
+Attention(Q, K, V) = softmax(Q K^T / sqrt(d_k)) V
+</pre>
+        </div>
+      </article>
+
+      <article style="margin-top:12px">
+        <h3>Modelos generativos</h3>
+        <p class="muted">GANs, modelos autoregresivos y diffusion models para generar imágenes, audio y texto.</p>
+      </article>
+
+      <article style="margin-top:12px">
+        <h3>Aprendizaje por refuerzo (RL)</h3>
+        <p class="muted">Agentes que interactúan con un entorno y aprenden políticas para maximizar recompensa. Algoritmos: Q-Learning, DQN, PPO, A3C.</p>
+      </article>
+
+      <article style="margin-top:12px">
+        <h3>Infraestructura y despliegue</h3>
+        <p class="muted">Consideraciones de producción: contenedores, GPUs/TPUs, monitorización, A/B testing, pipelines MLOps.</p>
+      </article>
+    </section>
+
+    <!-- TUTORIALES Y EJEMPLOS -->
+    <section class="card fade-in" id="tutoriales" style="margin-top:18px">
+      <div class="section-title">
+        <h2 style="margin:0">Tutoriales paso a paso</h2>
+        <span class="meta">Manos a la obra — ejemplos reproducibles</span>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted)">
+        <p>Mini-tutoriales pensados para reproducirse en local o Google Colab. Enlazamos a notebooks y recursos.</p>
+      </div>
+
+      <article style="margin-top:12px">
+        <h3>1) Clasificador de imágenes con TensorFlow (mini-Guía)</h3>
+        <ol class="muted">
+          <li>Instala dependencias: <code class="kbd">pip install tensorflow matplotlib</code>.</li>
+          <li>Carga dataset (CIFAR-10 o dataset propio).</li>
+          <li>Define la red, compila y entrena.</li>
+        </ol>
+
+        <div class="code" style="margin-top:8px">
+<pre># Código abreviado (TensorFlow)
+import tensorflow as tf
+from tensorflow.keras import layers, models
+
+model = models.Sequential([
+  layers.Input(shape=(32,32,3)),
+  layers.Conv2D(32,3,activation='relu'),
+  layers.MaxPool2D(),
+  layers.Flatten(),
+  layers.Dense(64, activation='relu'),
+  layers.Dense(10, activation='softmax')
+])
+model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+</pre>
+        </div>
+      </article>
+
+      <article style="margin-top:12px">
+        <h3>2) Procesamiento de lenguaje: tokenización y uso de Transformers</h3>
+        <p class="muted">Ejemplo usando Hugging Face Transformers para clasificación de texto.</p>
+
+        <div class="code" style="margin-top:8px">
+<pre># Hugging Face (ejemplo rápido)
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+model_name = 'distilbert-base-uncased'
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModelForSequenceClassification.from_pretrained(model_name)
+
+inputs = tokenizer('Este es un texto de prueba', return_tensors='pt')
+outputs = model(**inputs)
+</pre>
+        </div>
+      </article>
+
+      <article style="margin-top:12px">
+        <h3>3) Demo interactiva (TensorFlow.js)</h3>
+        <p class="muted">Pequeña demo que puede ejecutarse en el navegador para detección de poses u objetos.</p>
+        <p class="muted">Recursos: <a class="link" href="https://www.tensorflow.org/js" target="_blank" rel="noopener">TensorFlow.js</a>, <a class="link" href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Teachable Machine</a></p>
+      </article>
+    </section>
+
+    <!-- CASOS DE USO Y ESTUDIOS -->
+    <section class="card fade-in" id="casos" style="margin-top:18px">
+      <div class="section-title">
+        <h2 style="margin:0">Estudios de caso</h2>
+        <span class="meta">Aplicaciones reales y lecciones aprendidas</span>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted)">
+        <p>Casos representativos — salud, finanzas, transporte y entretenimiento — y la arquitectura típica utilizada.</p>
+      </div>
+
+      <article style="margin-top:12px">
+        <h3>Salud: Diagnóstico asistido por imagen</h3>
+        <p class="muted">Uso de CNNs para detección de anomalías; desafíos: datos sesgados, interpretación, validación clínica y privacidad.</p>
+      </article>
+
+      <article style="margin-top:12px">
+        <h3>Finanzas: Detección de fraude</h3>
+        <p class="muted">Modelos de clasificación, sistemas en tiempo real, pipelines de features y la necesidad de explicabilidad.</p>
+      </article>
+
+      <article style="margin-top:12px">
+        <h3>Transporte: Conducción autónoma</h3>
+        <p class="muted">Fusión sensorial (LiDAR, cámaras), SLAM, aprendizaje por refuerzo para toma de decisiones complejas.</p>
+      </article>
+    </section>
+
+    <!-- ÉTICA Y REGULACIONES -->
+    <section class="card fade-in" id="etica" style="margin-top:18px">
+      <div class="section-title">
+        <h2 style="margin:0">Ética, riesgos y regulación</h2>
+        <span class="meta">Privacidad, sesgos, transparencia y gobernanza</span>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted)">
+        <p>Los debates actuales incluyen sesgo, privacidad, impactos laborales y uso militar. Respuestas: auditorías algorítmicas, marcos de gobernanza y regulación por países.</p>
+      </div>
+
+      <ul class="muted" style="margin-top:8px;padding-left:18px">
+        <li>Evaluación de impacto algorítmico (AIA).</li>
+        <li>Políticas de datos y consentimiento informado.</li>
+        <li>Transparencia mediante explicaribilidad (XAI) y documentación de modelos (Model Cards).</li>
+        <li>Regulaciones emergentes: UE, EE. UU. y esfuerzos internacionales.</li>
+      </ul>
+    </section>
+
+    <!-- PIONEROS AMPLIADOS -->
+    <section class="card fade-in" id="pioneros" style="margin-top:18px">
+      <h2 style="margin:0">Pioneros ampliados</h2>
+      <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+        <article class="card" style="padding:12px">
+          <h4 style="margin:0">Alan Turing</h4>
+          <p class="meta">Matemático y lógico — fundamentos de la computación.</p>
+          <p class="muted">Sus trabajos propusieron preguntas esenciales sobre la posibilidad de máquinas pensantes.</p>
+          <a href="https://es.wikipedia.org/wiki/Alan_Turing" target="_blank" rel="noopener" class="more-btn">Leer más</a>
+        </article>
+
+        <article class="card" style="padding:12px">
+          <h4 style="margin:0">John McCarthy</h4>
+          <p class="meta">Organizador de Dartmouth — acuñó "IA".</p>
+          <p class="muted">Promotor de la IA simbólica y fundador académico del área.</p>
+          <a href="https://es.wikipedia.org/wiki/John_McCarthy" target="_blank" rel="noopener" class="more-btn">Leer más</a>
+        </article>
+
+        <article class="card" style="padding:12px">
+          <h4 style="margin:0">Geoffrey Hinton</h4>
+          <p class="meta">Investigador en redes neuronales.</p>
+          <p class="muted">Contribuciones clave a backpropagation y redes profundas.</p>
+          <a href="https://es.wikipedia.org/wiki/Geoffrey_Hinton" target="_blank" rel="noopener" class="more-btn">Leer más</a>
+        </article>
+
+        <article class="card" style="padding:12px">
+          <h4 style="margin:0">Yann LeCun</h4>
+          <p class="meta">Contribuciones en CNNs y visión por computador.</p>
+          <p class="muted">Investigador y diseñador de arquitecturas de aprendizaje profundo.</p>
+          <a href="https://es.wikipedia.org/wiki/Yann_LeCun" target="_blank" rel="noopener" class="more-btn">Leer más</a>
+        </article>
+
+        <article class="card" style="padding:12px">
+          <h4 style="margin:0">Fei-Fei Li</h4>
+          <p class="meta">Visión por computador y ImageNet.</p>
+          <p class="muted">Impulsó la disponibilidad de grandes datasets para investigación en visión.</p>
+          <a href="https://es.wikipedia.org/wiki/Fei-Fei_Li" target="_blank" rel="noopener" class="more-btn">Leer más</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- RECURSOS, PAPERS, DATASETS -->
+    <section class="card fade-in" id="recursos" style="margin-top:18px">
+      <div class="section-title">
+        <h2 style="margin:0">Recursos, papers y datasets</h2>
+        <span class="meta">Lecturas fundamentales y material para practicar</span>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted)">
+        <p>Lista curada de papers estratégicos, cursos y datasets públicos para descargar y experimentar.</p>
+      </div>
+
+      <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <h4>Papers clásicos</h4>
+          <ul class="muted">
+            <li>Alan Turing — "Computing Machinery and Intelligence" (1950).</li>
+            <li>Rumelhart, Hinton &amp; Williams — Backpropagation (1986).</li>
+            <li>Vaswani et al. — "Attention is All You Need" (2017).</li>
+          </ul>
+          <p class="muted" style="margin-top:8px">Recursos en línea: <a class="link" href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a>, <a class="link" href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a></p>
+        </div>
+        <div>
+          <h4>Datasets</h4>
+          <ul class="muted">
+            <li>ImageNet — visión por computador.</li>
+            <li>COCO — detección de objetos.</li>
+            <li>GLUE / SuperGLUE — evaluación de NLP.</li>
+            <li>Common Crawl — texto a gran escala.</li>
+          </ul>
+          <p class="muted" style="margin-top:8px">Repositorios: <a class="link" href="https://www.kaggle.com/" target="_blank" rel="noopener">Kaggle</a>, <a class="link" href="https://huggingface.co/datasets" target="_blank" rel="noopener">Hugging Face Datasets</a></p>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <h4>Cursos y tutoriales</h4>
+        <ul class="muted">
+          <li>CS231n (Stanford) — Convolutional Neural Networks for Visual Recognition. <a class="link" href="http://cs231n.stanford.edu/" target="_blank" rel="noopener">cs231n</a></li>
+          <li>Fast.ai — Deep Learning Practical. <a class="link" href="https://www.fast.ai/" target="_blank" rel="noopener">fast.ai</a></li>
+          <li>Deep Learning Specialization (Coursera) — Andrew Ng. <a class="link" href="https://www.coursera.org/" target="_blank" rel="noopener">coursera</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VIDEOS Y MULTIMEDIA -->
+    <section class="card fade-in" id="videos" style="margin-top:18px">
+      <div class="section-title">
+        <h2 style="margin:0">Videos y multimedia</h2>
+        <span class="meta">Charlas, explicaciones y demos</span>
+      </div>
+
+      <div class="videos" style="margin-top:10px">
+        <!-- YouTube embeds (uso embed para compatibilidad) -->
+        <iframe src="https://www.youtube.com/embed/WCM0h9TX7cY?si=_jxdDhZ0cYgbru_5" title="Neural Networks Demystified"></iframe>
+        <iframe src="https://www.youtube.com/embed/XuWMWPwdlik?si=c0oZ35bjTAC2Bqn0" title="What is Artificial Intelligence?"></iframe>
+      </div>
+
+      <div style="margin-top:12px">
+        <h4 class="muted">Otras charlas recomendadas</h4>
+        <ul class="muted">
+          <li><a class="link" href="https://www.youtube.com/watch?v=UKncFg0PyEk" target="_blank" rel="noopener">Introducción a redes neuronales — curso</a></li>
+          <li><a class="link" href="https://www.youtube.com/watch?v=yq_9LGdveVA" target="_blank" rel="noopener">Seminario: Tendencias en IA</a></li>
+        </ul>
+      </div>
+
+      <div style="margin-top:12px">
+        <h4 class="muted">Galería — imágenes representativas</h4>
+        <div class="gallery" id="gallery">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8e1b4a9f" alt="Red neuronal visualización" data-full="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=8e1b4a9f">
+          <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=396d6b9d" alt="Cerebro digital" data-full="https://images.unsplash.com/photo-1581090700227-1e37b190418e?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=396d6b9d">
+          <img src="https://images.unsplash.com/photo-1516375195441-1c2a7f1a9a14?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4c3f9b07" alt="Código y data" data-full="https://images.unsplash.com/photo-1516375195441-1c2a7f1a9a14?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=4c3f9b07">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1d7a8d6b9a" alt="IA conceptual" data-full="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=1d7a8d6b9a">
+        </div>
+      </div>
+    </section>
+
+    <!-- FUTURO E IA CUANTICA -->
+    <section class="card fade-in" id="futuro" style="margin-top:18px">
+      <div class="section-title">
+        <h2 style="margin:0">El futuro de la Inteligencia Artificial</h2>
+        <span class="meta">Tendencias, riesgos y oportunidades</span>
+      </div>
+
+      <p class="muted" style="margin-top:12px">La próxima década traerá avances en modelos multimodales, IA explicable integrada en sistemas críticos, y la exploración de nuevas arquitecturas combinadas con avances en hardware (GPUs, TPUs y computación especializada).</p>
+
+      <div class="two-col" style="margin-top:12px">
+        <div>
+          <h4 style="margin:0">Tendencias</h4>
+          <ul class="muted" style="margin-top:8px;padding-left:18px">
+            <li>Modelos multimodales y razonamiento simbólico-híbrido.</li>
+            <li>IA eficiente en energía y modelos pequeños pero potentes.</li>
+            <li>Regulación internacional y ética integrada en pipeline.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin:0">IA cuántica (introducción)</h4>
+          <p class="muted" style="margin-top:8px">La computación cuántica puede acelerar ciertos algoritmos de optimización y simulación. Aún está en fases tempranas para la mayoría de aplicaciones de IA, pero es un área activa de investigación.</p>
+          <p class="muted">Lecturas: <a class="link" href="https://quantumalgorithmz.org" target="_blank" rel="noopener">Quantum Algorithm Resources</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (reubicado) -->
+    <section class="card fade-in" id="faq" style="margin-top:18px">
+      <h2 style="margin:0">Preguntas frecuentes</h2>
+      <div style="margin-top:12px;color:var(--muted)">
+        <details>
+          <summary>¿Qué lenguaje es mejor para empezar en IA?</summary>
+          <div style="padding-top:8px">Python es la opción dominante por sus librerías (NumPy, scikit-learn, PyTorch, TensorFlow) y comunidad.</div>
+        </details>
+        <details style="margin-top:8px">
+          <summary>¿Cómo evito el sesgo en mis modelos?</summary>
+          <div style="padding-top:8px">Recolección cuidada de datos, evaluación por subgrupos, técnicas de debiasing y auditoría continua.</div>
+        </details>
+        <details style="margin-top:8px">
+          <summary>¿Puedo usar IA en producción sin un equipo grande?</summary>
+          <div style="padding-top:8px">Sí, usando servicios gestionados (APIs de modelos, servicios en la nube) y modelos preentrenados; pero la producción responsable requiere pipelines y monitoreo.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACTO: Sección completa -->
+    <section id="contacto" class="contact-section">
+      <div class="contact-container">
+        <h2>📩 Contáctanos</h2>
+        <p class="intro-text">¿Tienes preguntas, sugerencias o deseas colaborar en proyectos de Inteligencia Artificial? Rellena el formulario o usa nuestras redes sociales para comunicarte con nosotros.</p>
+
+        <div class="contact-grid">
+          <!-- Formulario (Formspree ejemplo: reemplaza el action con tu endpoint si tienes otro) -->
+          <div>
+            <form id="contact-form" class="contact-form" action="https://formspree.io/f/mwkdyvbb" method="POST" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nombre">Nombre completo</label>
+                  <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                  <label for="email">Correo electrónico</label>
+                  <input id="email" name="email" type="email" required placeholder="tu@ejemplo.com">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="asunto">Asunto</label>
+                <input id="asunto" name="asunto" type="text" placeholder="Tema del mensaje (opcional)">
+              </div>
+
+              <div class="form-group">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" required placeholder="Escribe tu mensaje aquí..."></textarea>
+              </div>
+
+              <div style="display:flex;gap:10px;align-items:center">
+                <button id="send-btn" class="send-btn" type="submit">Enviar mensaje</button>
+                <div id="form-status" class="muted" aria-live="polite"></div>
+              </div>
+            </form>
+
+            <div style="margin-top:12px;color:var(--muted);font-size:13px">
+              <strong>Nota:</strong> Para recibir mensajes reales sin servidor, el formulario está configurado para Formspree. Sustituye el atributo <code>action</code> por tu endpoint si usas otro servicio.
+            </div>
+          </div>
+
+          <!-- Redes y mapa -->
+          <aside class="social-links" aria-label="Redes sociales y ubicación">
+            <h3 style="margin-top:0;color:var(--accent)">Síguenos</h3>
+            <div style="margin-bottom:12px">
+              <a href="https://twitter.com/OpenAI" target="_blank" rel="noopener">🐦 Twitter</a>
+              <a href="https://www.linkedin.com/company/openai/" target="_blank" rel="noopener">💼 LinkedIn</a>
+              <a href="https://github.com/openai" target="_blank" rel="noopener">💻 GitHub</a>
+              <a href="https://huggingface.co/" target="_blank" rel="noopener">🤗 Hugging Face</a>
+            </div>
+
+            <h4 style="margin:8px 0;color:var(--muted)">Ubicación (ejemplo)</h4>
+            <div class="map-container">
+              <!-- Mapa de ejemplo: cambia el embed si quieres otra ubicación -->
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.104889987554!2d-122.40062538468003!3d37.787993979756575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064d4b52a1f%3A0xa9e4321b6ed5f5b!2sOpenAI!5e0!3m2!1ses!2sus!4v1680577891598!5m2!1ses!2sus" width="100%" height="260" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIBLIOGRAFÍA Y CRÉDITOS -->
+    <section class="card fade-in" style="margin-top:18px">
+      <h2 style="margin:0">Bibliografía y créditos</h2>
+      <p class="muted" style="margin-top:8px">Compilado de recursos públicos: Wikipedia, papers académicos, sitios institucionales (OpenAI, DeepMind), y repositorios educativos.</p>
+      <ul class="muted" style="padding-left:18px;margin-top:8px">
+        <li>Material didáctico de Stanford, MIT y Coursera.</li>
+        <li>Repositorios de código en GitHub y Hugging Face.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="small">© 2025 — Inteligencia Artificial. Compendio creado para enseñanza y referencia.</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox modal for gallery -->
+  <div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(2,6,10,0.85);align-items:center;justify-content:center;z-index:120;">
+    <button id="lb-close" style="position:absolute;top:20px;right:20px;background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer">✖</button>
+    <img id="lb-img" src="" alt="Imagen ampliada" style="max-width:92%;max-height:86%;border-radius:10px;box-shadow:0 20px 80px rgba(0,0,0,0.8)">
+  </div>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.length > 1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Simple site search: highlights matching headings and links
+    const searchInput = document.getElementById('site-search');
+    const searchClear = document.getElementById('search-clear');
+
+    function clearHighlights(){
+      document.querySelectorAll('.highlight').forEach(node => {
+        const parent = node.parentNode;
+        parent.replaceChild(document.createTextNode(node.textContent), node);
+      });
+    }
+
+    function highlightText(node, text){
+      const re = new RegExp(text, 'ig');
+      // Only operate on text nodes
+      if(node.nodeType === 3){
+        const match = node.data.match(re);
+        if(match){
+          const span = document.createElement('span');
+          span.className = 'highlight';
+          const replaced = node.data.replace(re, (m)=>`%%${m}%%`);
+          const parts = replaced.split('%%');
+          const frag = document.createDocumentFragment();
+          parts.forEach((p, i) => {
+            if(i%2===1){
+              const s = document.createElement('span');
+              s.className = 'highlight';
+              s.textContent = p;
+              frag.appendChild(s);
+            } else {
+              frag.appendChild(document.createTextNode(p));
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        }
+      } else {
+        node.childNodes.forEach(n => highlightText(n, text));
+      }
+    }
+
+    searchInput.addEventListener('input', function(){
+      const q = this.value.trim();
+      clearHighlights();
+      if(!q) return;
+      // search inside article text
+      document.querySelectorAll('main .card').forEach(card => {
+        card.querySelectorAll('h2,h3,h4,p,li,td,summary,a').forEach(el => {
+          el.childNodes.forEach(n => highlightText(n, q));
+        });
+      });
+    });
+
+    searchClear.addEventListener('click', function(){
+      searchInput.value = '';
+      clearHighlights();
+      searchInput.focus();
+    });
+
+    // Gallery lightbox
+    document.getElementById('gallery').addEventListener('click', function(e){
+      const img = e.target.closest('img');
+      if(!img) return;
+      const src = img.dataset.full || img.src;
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    });
+    document.getElementById('lb-close').addEventListener('click', function(){ document.getElementById('lightbox').style.display = 'none'; });
+    document.getElementById('lightbox').addEventListener('click', function(e){
+      if(e.target.id === 'lightbox') this.style.display = 'none';
+    });
+
+    // Contact form: basic UX and feedback
+    (function(){
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      const btn = document.getElementById('send-btn');
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        btn.disabled = true;
+        status.textContent = 'Enviando...';
+        // Basic validation
+        const nombre = form.querySelector('#nombre').value.trim();
+        const email = form.querySelector('#email').value.trim();
+        const mensaje = form.querySelector('#mensaje').value.trim();
+        if(!nombre || !email || !mensaje){
+          status.textContent = 'Por favor completa los campos requeridos.';
+          btn.disabled = false;
+          return;
+        }
+        // Submit via fetch to Formspree
+        const data = new FormData(form);
+        fetch(form.action, {method: form.method, body: data, headers: {'Accept': 'application/json'}})
+          .then(response => response.json()
+            .then(json => ({status: response.status, body: json})))
+          .then(res => {
+            if(res.status >= 200 && res.status < 300){
+              status.textContent = 'Mensaje enviado. ¡Gracias!';
+              form.reset();
+            } else {
+              status.textContent = 'Ocurrió un error enviando el formulario. Intenta nuevamente.';
+              console.error('Form error', res);
+            }
+          })
+          .catch(err => {
+            console.error(err);
+            status.textContent = 'Error de red. Intenta otra vez más tarde.';
+          })
+          .finally(()=> btn.disabled = false);
+      });
+    })();
+
+    // Accessibility: focus outline for keyboard users
+    document.addEventListener('keyup', function(e){
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+  </script>
+</body>
+</html>
